@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net">
+ <diagram id="fluxo" name="Como funciona">
+  <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="640">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="t" value="&lt;b&gt;Qual horário você tem livre?&lt;/b&gt;" style="text;html=1;align=left;fontSize=26;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="40" y="20" width="900" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="s" value="Sem VM e sem servidor. Tudo roda numa conta Google." style="text;html=1;align=left;fontSize=15;fontColor=#4d6158;" vertex="1" parent="1">
+     <mxGeometry x="40" y="60" width="900" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="ag" value="&lt;b style=&quot;font-size:16px&quot;&gt;Google Agenda&lt;/b&gt;&lt;br&gt;Onde o profissional já marca os clientes" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#e2f3e4;strokeColor=none;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="40" y="120" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="sc" value="&lt;b style=&quot;font-size:16px&quot;&gt;Apps Script&lt;/b&gt;&lt;br&gt;Pergunta só o que está livre ou ocupado" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#e2f3e4;strokeColor=none;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="300" y="120" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="pg" value="&lt;b style=&quot;font-size:16px&quot;&gt;Página web&lt;/b&gt;&lt;br&gt;Calendário com os horários do dia" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#2f8f5b;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+     <mxGeometry x="560" y="120" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="cl" value="&lt;b style=&quot;font-size:16px&quot;&gt;Cliente&lt;/b&gt;&lt;br&gt;Toca no horário que quiser" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#e2f3e4;strokeColor=none;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="820" y="120" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="zp" value="&lt;b style=&quot;font-size:16px&quot;&gt;WhatsApp&lt;/b&gt;&lt;br&gt;Abre com a mensagem já escrita" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#e2f3e4;strokeColor=none;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="820" y="300" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="pr" value="&lt;b style=&quot;font-size:16px&quot;&gt;Profissional&lt;/b&gt;&lt;br&gt;Confirma e anota na agenda" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#e2f3e4;strokeColor=none;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="560" y="300" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="oc" value="&lt;b style=&quot;font-size:16px&quot;&gt;Horário ocupado&lt;/b&gt;&lt;br&gt;Aparece com a argola na próxima consulta" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#e2f3e4;strokeColor=none;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="300" y="300" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="ft" value="&lt;b style=&quot;font-size:16px&quot;&gt;Próxima etapa: catálogo&lt;/b&gt;&lt;br&gt;Escolher o serviço antes do horário, no mesmo link" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffffff;strokeColor=#2f8f5b;dashed=1;fontColor=#10201a;" vertex="1" parent="1">
+     <mxGeometry x="560" y="460" width="200" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="agsc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="ag" target="sc">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="scpg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="sc" target="pg">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="pgcl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="pg" target="cl">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="clzp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="cl" target="zp">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="zppr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="zp" target="pr">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="pr" target="oc">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ocag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2f8f5b;strokeWidth=2;" edge="1" parent="1" source="oc" target="ag">
+     <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>
