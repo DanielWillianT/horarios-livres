@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horários livres</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{--tinta:#10201a;--fraca:#4d6158;--papel:#f3f8f4;--verde:#6db868;--agua:#5cb3a6;--claro:#cdeacb;--linha:#d3e2d6}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--papel);color:var(--tinta);font:17px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+.titulo,h1{font-family:"Josefin Sans",Figtree,sans-serif;font-weight:400;letter-spacing:-.02em}
+main{max-width:640px;margin:0 auto;padding:0 20px 56px}
+/* capa: verde com textura gasta */
+.capa{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--verde),var(--agua) 85%);padding:30px 20px 88px}
+.capa>*:not(.gasto){position:relative;max-width:600px;margin-left:auto;margin-right:auto}
+.gasto{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.11;mix-blend-mode:multiply}
+.marca{display:block;width:clamp(80px,24vw,120px);height:auto}
+h1{font-size:clamp(54px,16vw,88px);line-height:.95;margin-top:18px}
+h1 b{font-weight:400}h1 span{display:block;font-size:.4em;line-height:1.2;letter-spacing:0;margin-top:.1em}
+.capa p{margin-top:14px;line-height:1.5}
+.ola{display:grid;grid-template:"nome marca" auto "texto texto" auto/1fr auto;align-items:center;column-gap:12px}
+.marca{grid-area:marca}.ola h1{grid-area:nome;margin:0;white-space:nowrap;font-size:clamp(34px,11.4vw,88px)}.ola p{grid-area:texto}
+@media (min-width:600px){.ola{grid-template:"nome marca" 1fr "texto marca" 1fr/1fr auto;column-gap:28px}.ola h1{align-self:end;font-size:clamp(68px,11.4vw,88px)}.ola p{align-self:start}.marca{width:150px}}
+.proximo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:-56px;position:relative;background:var(--tinta);color:var(--papel);text-decoration:none;padding:24px;border-radius:16px}
+.proximo strong{display:block;font-size:30px;line-height:1.2;margin-top:4px}
+.botao{background:var(--claro);color:var(--tinta);font-weight:600;padding:13px 22px;border-radius:10px}
+.proximo:hover .botao{background:#fff}
+.lista{margin-top:44px}
+h2{font-size:34px;line-height:1.1}
+.lista>p{color:var(--fraca);margin-top:6px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 4px;margin-top:24px;text-align:center}
+.semana>span{font-size:14px;color:var(--fraca)}
+.semana button{position:relative;font:600 18px/1 Figtree,system-ui,sans-serif;color:var(--tinta);background:var(--claro);border:0;border-radius:10px;height:54px;padding:0;cursor:pointer}
+.semana button small{display:block;font-size:12px;margin-top:3px}
+.semana button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--tinta)}
+.semana button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.semana button:disabled{cursor:default;background:none;color:#8a9b92;font-weight:400}
+.semana .cheio{color:var(--fraca)!important}.semana .cheio small{display:none}
+.aro{fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round}.aro circle{fill:var(--papel)}
+.semana .aro{position:absolute;width:46px;height:51px;left:50%;top:4px;margin-left:-23px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14px;color:var(--fraca)}
+.legenda span{display:flex;align-items:center;gap:8px}
+.legenda .aro{width:20px;height:22px;stroke-width:6}
+.legenda i{width:18px;height:18px;border-radius:5px;background:var(--claro)}
+.escolhido{margin-top:28px;border-top:1px solid var(--linha);padding-top:26px}
+.escolhido h3{font-size:26px;line-height:1.2}
+.periodo{display:grid;grid-template-columns:64px 1fr;margin-top:14px}
+.periodo>span{line-height:50px;color:var(--fraca)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px 8px;align-items:start}
+.horas a{background:#fff;box-shadow:inset 0 0 0 1.5px var(--tinta);color:var(--tinta);font-weight:600;line-height:50px;text-align:center;text-decoration:none;border-radius:10px}
+.tomada{position:relative;line-height:47px;text-align:center;font-weight:600;font-size:15px}
+.tomada small{display:block;font-size:12px;font-weight:400;line-height:1;margin-top:6px;color:var(--fraca)}
+.tomada .aro{position:absolute;width:46px;height:51px;left:50%;top:0;margin-left:-23px}
+.semana .cheio{background:none!important}.semana .cheio[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--tinta)}
+.horas a:hover{background:var(--tinta);color:var(--papel)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
+.onde{margin-top:52px;border-top:1px solid var(--linha);padding-top:34px}
+.onde address{font-style:normal;color:var(--fraca);margin-top:6px}
+.mapa{display:block;width:100%;height:280px;border:0;border-radius:16px;margin-top:18px;background:var(--linha)}
+.rota{display:inline-block;margin-top:14px;background:var(--tinta);color:var(--papel);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:10px}
+.rota:hover{background:#25423a}
+footer{margin-top:52px;border-top:1px solid var(--linha);padding-top:22px;font-size:14px;color:var(--fraca)}footer a{display:inline-block;margin-top:12px;color:var(--tinta);font-weight:600;text-decoration:none;padding:10px 18px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--tinta)}footer a:hover{background:var(--tinta);color:var(--papel)}
+.outro{margin-top:32px;color:var(--fraca)}.outro a{color:var(--tinta);font-weight:600}
+.aviso{background:#fff1c9;color:#4a3700;padding:10px 20px;font-size:14px;text-align:center}
+</style></head>
+<body><!--AVISO-->
+<header class="capa">
+<svg class="gasto" aria-hidden="true"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .012" numOctaves="5" seed="8"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .28  0 0 0 0 .2  2.6 0 0 0 -1.15"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+    <div class="ola">
+      <svg class="marca" viewBox="0 0 80 96" aria-hidden="true"><path d="M35 77C9 74-1 40 15 19 30 0 63 3 73 27c9 24-6 47-28 50" fill="none" stroke="#10201a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="79" r="9" fill="#f3f8f4" stroke="#10201a" stroke-width="5"/></svg>
+    <h1><b id="nome"></b><span id="profissao"></span></h1>
+    <p id="frase"></p>
+</div>
+  </header>
+<main>
+  <div id="proximo"></div>
+  <section class="lista"><h2 class="titulo">Horários livres</h2>
+    <p>Escolha o dia e toque no horário para pedir pelo WhatsApp. Ele só fica marcado quando chegar a confirmação.</p>
+    <div id="dias"></div>
+  </section>
+  <p class="outro">Não achou um horário bom? <a id="falar" target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>
+  <section class="onde" id="onde" hidden><h2 class="titulo">Onde fica</h2>
+    <address id="endereco"></address>
+    <iframe class="mapa" id="mapa" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="rota" id="rota" target="_blank" rel="noopener">Como chegar</a>
+  </section>
+  <footer><p>Página desenvolvida por Daniel Lima.</p>
+    <a target="_blank" rel="noopener" href="https://github.com/DanielWillianT">Ver no GitHub</a></footer>
+</main>
+<script>
+const dados = <?!= dados ?>;
+let escolhido = null;
+const $ = id => document.getElementById(id);
+const f = (t, o) => new Intl.DateTimeFormat('pt-BR', Object.assign({ timeZone: 'America/Sao_Paulo' }, o)).format(t);
+const chave = t => new Date(t - 3 * 36e5).toISOString().slice(0, 10);
+const maiuscula = s => s[0].toUpperCase() + s.slice(1);
+const hora = t => { const [h, m] = f(t, { hour: '2-digit', minute: '2-digit', hour12: false }).split(':'); return +h + 'h' + (m === '00' ? '' : m); };
+const nomeDia = d => {
+  const t = +new Date(d + 'T12:00:00-03:00'), data = f(t, { day: 'numeric', month: 'long' });
+  if (d === chave(Date.now())) return 'Hoje, ' + data;
+  if (d === chave(Date.now() + 864e5)) return 'Amanhã, ' + data;
+  return maiuscula(f(t, { weekday: 'long' })) + ', ' + data;
+};
+const zap = texto => 'https://wa.me/' + dados.whatsapp + '?text=' + encodeURIComponent(texto);
+const pedir = t => zap(`Oi! Vi na sua página que ${f(t, { weekday: 'long' })}, ${f(t, { day: '2-digit', month: '2-digit' })}, às ${hora(t)} está livre. Queria marcar esse horário.`);
+const link = (t, conteudo, extra) => `<a href="${pedir(t)}" target="_blank" rel="noopener" ${extra}>${conteudo}</a>`;
+
+function desenhar() {
+  const dias = dados.dias.map(d => ({ dia: d.dia, horas: d.horas.filter(t => t > Date.now()), ocupadas: d.ocupadas.filter(t => t > Date.now()) }));
+  const p = dias.find(d => d.horas.length);
+  $('falar').href = zap('Oi! Queria marcar um horário.');
+  $('proximo').innerHTML = p
+    ? link(p.horas[0], `<span>Próximo horário livre<strong class="titulo">${nomeDia(p.dia).replace(/^(Hoje|Amanhã),.*/, '$1')}, às ${hora(p.horas[0])}</strong></span><span class="botao">Pedir no WhatsApp</span>`, 'class="proximo"')
+    : '';
+  if (!p) {
+    $('dias').innerHTML = '<p class="escolhido">Nenhum horário livre nos próximos dias. Chame no WhatsApp para ver um encaixe.</p>';
+    return;
+  }
+  const aro = '<svg class="aro" viewBox="0 0 80 88" aria-hidden="true"><path d="M35 77C9 74-1 40 15 19 30 0 63 3 73 27c9 24-6 47-28 50"/><circle cx="40" cy="78" r="7"/></svg>';
+  const livres = Object.fromEntries(dias.filter(d => d.horas.length || d.ocupadas.length).map(d => [d.dia, d.horas]));
+  if (!livres[escolhido]) escolhido = p.dia;
+  // Calendário de segunda a domingo, da semana de hoje até o último dia com horário
+  const meio = d => +new Date(d + 'T12:00:00-03:00'), hoje = chave(Date.now());
+  const recuo = (new Date(hoje + 'T12:00:00Z').getUTCDay() + 6) % 7;
+  let grade = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].map(x => `<span>${x}</span>`).join('');
+  for (let t = meio(hoje) - recuo * 864e5; t <= meio(dias[dias.length - 1].dia); t += 864e5) {
+    const d = chave(t), n = +d.slice(8), ok = (livres[d] || []).length;
+    if (d < hoje) { grade += '<i></i>'; continue; }
+    const nota = d === hoje ? 'hoje' : n === 1 ? f(t, { month: 'short' }).replace('.', '') : '';
+    grade += `<button type="button" data-dia="${d}" aria-pressed="${d === escolhido}" aria-label="${nomeDia(d)}${ok ? '' : livres[d] ? ', tudo ocupado' : ', não abre'}" ${ok ? '' : livres[d] ? 'class="cheio"' : 'disabled'}>${ok || !livres[d] ? '' : aro}${n}${nota && `<small>${nota}</small>`}</button>`;
+  }
+  const ocupadas = dias.find(d => d.dia === escolhido).ocupadas;
+  const h = livres[escolhido].concat(ocupadas).sort((a, b) => a - b), manha = h.filter(t => +hora(t).split('h')[0] < 12), tarde = h.filter(t => !manha.includes(t));
+  const bloco = (nome, l) => l.length ? `<div class="periodo"><span>${nome}</span><div class="horas">${l.map(t => ocupadas.includes(t) ? `<span class="tomada">${aro}${hora(t)}<small>ocupado</small></span>` : link(t, hora(t), '')).join('')}</div></div>` : '';
+  const quando = escolhido === hoje ? 'Hoje' : maiuscula(f(meio(escolhido), { weekday: 'long' })) + ', dia ' + +escolhido.slice(8);
+  $('dias').innerHTML = `<div class="semana">${grade}</div><div class="legenda"><span><i></i>livre</span><span>${aro}ocupado</span></div><div class="escolhido" aria-live="polite"><h3 class="titulo">${quando}</h3>${bloco('Manhã', manha)}${bloco('Tarde', tarde)}</div>`;
+  $('dias').querySelectorAll('button').forEach(b => b.onclick = () => {
+    escolhido = b.dataset.dia; desenhar(); $('dias').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  });
+}
+function atualizar() {
+  if (window.google && google.script) google.script.run.withSuccessHandler(d => { dados.dias = d; desenhar(); }).horariosLivres();
+}
+['nome', 'profissao', 'frase', 'endereco'].forEach(k => { $(k).textContent = dados[k]; });
+if (dados.endereco) {
+  const q = encodeURIComponent(dados.endereco);
+  $('onde').hidden = false;
+  $('mapa').src = 'https://www.google.com/maps?q=' + q + '&z=16&hl=pt-BR&output=embed';
+  $('rota').href = 'https://www.google.com/maps/dir/?api=1&destination=' + q;
+}
+desenhar();
+setInterval(atualizar, 3 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+</script></body></html>
